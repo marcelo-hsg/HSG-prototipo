@@ -517,7 +517,7 @@ elif modulo == "confirmacion":
                         return "background-color:#fce8e6;color:#c5221f;font-weight:600;"
                     return "background-color:#e6f4ea;color:#137333;font-weight:600;"
 
-                st.dataframe(df_ag.style.applymap(color_ag), use_container_width=True, height=380)
+                st.dataframe(df_ag.style.map(color_ag), use_container_width=True, height=380)
 
                 # Reasignar hora
                 st.markdown("**Reasignar hora para este paciente**")
@@ -669,7 +669,7 @@ elif modulo == "espera":
             return "background-color:#e6f4ea;color:#137333;font-weight:600;"
 
         st.dataframe(
-            df_agenda.style.applymap(color_celda),
+            df_agenda.style.map(color_celda),
             use_container_width=True, height=430
         )
 
@@ -1047,7 +1047,7 @@ elif modulo == "calendario":
                     return "color:#333;"
 
                 st.dataframe(
-                    df_mes.style.applymap(estilo_celda),
+                    df_mes.style.map(estilo_celda),
                     use_container_width=True,
                     hide_index=True,
                     height=int(len(matriz)*35 + 38)
